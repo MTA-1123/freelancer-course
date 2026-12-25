@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشة مجالات العمل الحر - الكوتش محمد طيفور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== النسخة الفاتحة الافتراضية ========== */
+        :root {
+            --bg-outer: #DCE4F0;
+            --bg-sidebar: #E9EFF7;
+            --bg-card: #F8FAFC;
+            --royal-orange: #C64B00;
+            --royal-orange-line: #D95B00;
+            --royal-orange-soft: rgba(198, 75, 0, 0.10);
+            --accent-highlight: #0B4A9E;
+            --border-card: #B4C4D8;
+            --divider-subtle: rgba(7, 20, 38, 0.14);
+            --panel-inner-bg: #EEF3F9;
+            --text-main: #071426;
+            --text-sub: #1B304D;
+            --text-muted: #334E6E;
+            --danger-color: #B91C1C;
+            --danger-bg: rgba(185, 28, 28, 0.08);
+            --hadith-bg: rgba(198, 75, 0, 0.09);
+            --pill-bg: #071426;
+            --pill-text: #FFFFFF;
+            --pill-accent: #FF9900;
+            --body-weight: 700;
+            --font-head: 'Cairo', system-ui, sans-serif;
+            --font-body: 'Tajawal', system-ui, sans-serif;
+            --trans: all 0.2s ease-in-out;
+        }
+
+        /* ========== الوضع الداكن الاختياري ========== */
+        body.dark-mode {
+            --bg-outer: #040914;
+            --bg-sidebar: #08162A;
+            --bg-card: #08162A;
+            --royal-orange: #FF9900;
+            --royal-orange-line: #E67E00;
+            --royal-orange-soft: rgba(255, 153, 0, 0.10);
+            --accent-highlight: #FCD34D;
+            --border-card: #132B4C;
+            --divider-subtle: rgba(255, 255, 255, 0.10);
+            --panel-inner-bg: rgba(255, 255, 255, 0.04);
+            --text-main: #FFFFFF;
+            --text-sub: #E2E8F0;
+            --text-muted: #94A3B8;
+            --danger-color: #FF7675;
+            --danger-bg: rgba(231, 76, 60, 0.12);
+            --hadith-bg: rgba(244, 180, 26, 0.10);
+            --pill-bg: #040914;
+            --pill-text: #FFFFFF;
+            --pill-accent: #FF9900;
+            --body-weight: 500;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 20px 16px 20px;
+            position: relative;
+            user-select: text;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            transition: max-width 0.25s ease;
+        }
+
+        /* شريط الأزرار العلوي */
+        .top-action-bar {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+        .btn-top {
+            background: var(--bg-card);
+            border: 2px solid var(--royal-orange);
+            color: var(--royal-orange);
+            padding: 4px 15px;
+            border-radius: 6px;
+            font-family: var(--font-head);
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--trans);
+            white-space: nowrap;
+        }
+        .btn-top:hover,
+        .btn-top.active-view {
+            background: var(--royal-orange);
+            color: #FFFFFF;
+        }
+
+        /* حاوية العرض الرئيسية */
+        .layout-grid {
+            flex: 1;
+            display: flex;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* 1. الربع الجانبي لجهة اليمين (عرض اللابتوب من السلايد 2 إلى 32) */
+        .panel-sidebar {
+            flex: 0 0 24%;
+            max-width: 24%;
+            height: 100%;
+            background: var(--bg-sidebar);
+            border: 2px solid var(--border-card);
+            border-radius: 14px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            text-align: center;
+        }
+
+        body.is-cover .panel-sidebar { display: none; }
+        body.is-cover .panel-content { padding: 26px 54px 82px 54px; }
+        body.is-cover .bottom-controller-pill { left: 50%; }
+
+        .sidebar-title {
+            font-family: var(--font-head);
+            color: var(--royal-orange);
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.35;
+        }
+        .sidebar-avatar {
+            width: 155px;
+            height: 190px;
+            border-radius: 16px;
+            border: 4px solid var(--royal-orange);
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(7, 20, 38, 0.22);
+            background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .sidebar-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .sidebar-name {
+            background: var(--royal-orange-soft);
+            border: 2px solid var(--royal-orange);
+            color: var(--royal-orange);
+            padding: 5px 18px;
+            border-radius: 22px;
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 900;
+        }
+        .sidebar-slogan {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--text-main);
+            font-size: 1.04rem;
+            line-height: 1.6;
+            padding: 12px 14px;
+            border-top: 2px dashed var(--royal-orange);
+            border-bottom: 2px dashed var(--royal-orange);
+            background: var(--royal-orange-soft);
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        /* 2. حاوية المحتوى + شريط الهاتف المصغّر */
+        .main-stage {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-card);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شريط التعريف المصغّر في وضع الهاتف (من السلايد 2 إلى 32) */
+        .mobile-coach-bar {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            background: var(--bg-sidebar);
+            border-bottom: 2px solid var(--border-card);
+            flex-shrink: 0;
+        }
+        .mobile-coach-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--royal-orange);
+            background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .mobile-coach-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .mobile-coach-name {
+            font-family: var(--font-head);
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mobile-coach-sub {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--royal-orange);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .panel-content {
+            flex: 1;
+            min-height: 0;
+            padding: 28px 42px 86px 42px;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            -webkit-overflow-scrolling: touch;
+        }
+        .panel-content::-webkit-scrollbar { width: 7px; }
+        .panel-content::-webkit-scrollbar-thumb {
+            background: var(--royal-orange);
+            border-radius: 4px;
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.2s ease-in-out;
+            width: 100%;
+        }
+        .slide.active { display: flex; }
+
+        .slide-center {
+            flex: 1;
+            min-height: 100%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الغلاف الرئيسي (السلايد 1) */
+        .cover-slide {
+            flex: 1;
+            min-height: 100%;
+            display: none;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        .cover-slide.active { display: flex; }
+        .cover-content {
+            flex: 1.3;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .cover-image {
+            flex: 0.75;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+        .cover-image img {
+            width: 100%;
+            max-width: 360px;
+            height: min(58vh, 460px);
+            border-radius: 18px;
+            border: 5px solid var(--royal-orange);
+            box-shadow: 0 12px 32px rgba(7, 20, 38, 0.24);
+            object-fit: cover;
+            object-position: top center;
+            background: #FFFFFF;
+        }
+        .axes-box {
+            background: var(--panel-inner-bg);
+            padding: 18px 24px;
+            border-right: 5px solid var(--royal-orange);
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+
+        /* العناوين والخطوط */
+        .main-title {
+            font-family: var(--font-head);
+            color: var(--royal-orange);
+            font-size: clamp(2.2rem, 3.6vw, 3.3rem);
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        .sub-title {
+            font-family: var(--font-head);
+            color: var(--text-main);
+            font-size: clamp(1.35rem, 2vw, 1.85rem);
+            font-weight: 800;
+            line-height: 1.5;
+        }
+        .section-header {
+            font-family: var(--font-head);
+            color: var(--royal-orange);
+            font-size: 2.05rem;
+            font-weight: 900;
+            border-bottom: 3.5px solid var(--royal-orange-line);
+            padding-bottom: 10px;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+        .section-header.danger-header {
+            color: var(--danger-color);
+            border-bottom-color: var(--danger-color);
+        }
+
+        .content-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .content-heading {
+            color: var(--royal-orange);
+            font-size: 1.38rem;
+            font-family: var(--font-head);
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-heading.zaytouna-head {
+            color: var(--accent-highlight);
+        }
+        .question-heading {
+            color: var(--text-main);
+            font-size: 1.42rem;
+            font-family: var(--font-head);
+            font-weight: 800;
+            margin: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .question-heading.income-q {
+            color: var(--accent-highlight);
+        }
+
+        p {
+            font-family: var(--font-body);
+            font-size: 1.34rem;
+            font-weight: var(--body-weight);
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+        p strong, li strong {
+            color: var(--royal-orange);
+            font-family: var(--font-head);
+            font-weight: 800;
+        }
+
+        ul.styled-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 4px;
+        }
+        ul.styled-list li {
+            position: relative;
+            padding-right: 26px;
+            font-family: var(--font-body);
+            font-size: 1.36rem;
+            font-weight: var(--body-weight);
+            line-height: 1.75;
+            color: var(--text-main);
+        }
+        ul.styled-list li::before {
+            content: '■';
+            position: absolute;
+            right: 0;
+            color: var(--royal-orange);
+            font-size: 0.85rem;
+            top: 7px;
+        }
+        ul.zaytouna-list li::before {
+            content: '✦';
+            color: var(--accent-highlight);
+            font-size: 1.05rem;
+            top: 3px;
+        }
+
+        /* شرائح خاصة */
+        .muted-icon {
+            font-size: 5rem;
+            color: var(--royal-orange);
+            opacity: 0.75;
+        }
+        .choice-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 12px;
+        }
+        .choice-list li {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .choice-list li.highlight-choice {
+            color: var(--accent-highlight);
+        }
+
+        /* صناديق الأحاديث والإنذار والزيتونة */
+        .hadith-box {
+            background: var(--hadith-bg);
+            border: 2px solid var(--royal-orange);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.75;
+        }
+        .hadith-danger-box {
+            background: var(--danger-bg);
+            border: 2px solid var(--danger-color);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--danger-color);
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.75;
+        }
+        .hadith-salat {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-right: 10px;
+            font-weight: 700;
+        }
+        .red-line-header {
+            color: var(--danger-color);
+            font-size: 1.7rem;
+            font-family: var(--font-head);
+            font-weight: 900;
+            border-bottom: 4px solid var(--danger-color);
+            width: fit-content;
+            padding-bottom: 3px;
+            margin-top: 6px;
+        }
+        .warning-panel {
+            background: var(--danger-bg);
+            padding: 22px 26px;
+            border-radius: 12px;
+            border-right: 5px solid var(--danger-color);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .zaytouna-summary-box {
+            background: var(--royal-orange-soft);
+            border-right: 5px solid var(--royal-orange);
+            padding: 14px 20px;
+            border-radius: 8px;
+        }
+        .thanks-banner {
+            background: var(--royal-orange-soft);
+            padding: 10px 18px;
+            border-radius: 8px;
+            border-right: 4px solid var(--royal-orange);
+            font-size: 1.24rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* شبكة المربعات الأربعة */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .grid-box {
+            background: var(--panel-inner-bg);
+            padding: 16px 20px;
+            border: 2px solid var(--border-card);
+            border-top: 4px solid var(--royal-orange);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .grid-box h3 {
+            font-family: var(--font-head);
+            color: var(--royal-orange);
+            font-size: 1.38rem;
+            font-weight: 900;
+            border-bottom: 2px solid var(--divider-subtle);
+            padding-bottom: 6px;
+        }
+        .grid-box p {
+            font-size: 1.2rem;
+            line-height: 1.65;
+        }
+        .grid-box .z-note {
+            color: var(--accent-highlight);
+        }
+
+        /* شبكة قبل الختام والتاسك */
+        .split-grid-task {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 20px;
+        }
+        .panel-task {
+            background: var(--panel-inner-bg);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 2px solid var(--border-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .panel-task h3 {
+            font-family: var(--font-head);
+            font-size: 1.38rem;
+            font-weight: 900;
+            color: var(--royal-orange);
+            border-bottom: 2px solid var(--divider-subtle);
+            padding-bottom: 6px;
+        }
+        .model-item {
+            font-size: 1.18rem;
+            font-weight: var(--body-weight);
+            line-height: 1.65;
+            color: var(--text-main);
+        }
+        .model-item.danger-item {
+            color: var(--danger-color);
+        }
+        .model-item.danger-item strong {
+            color: var(--danger-color);
+        }
+        .qa-badge {
+            margin-top: 12px;
+            font-family: var(--font-head);
+            font-size: 1.48rem;
+            font-weight: 800;
+            color: var(--text-main);
+            background: var(--royal-orange-soft);
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: 2px solid var(--royal-orange);
+        }
+
+        /* حاوية شريط التنقل السفلي */
+        .bottom-nav-wrap {
+            display: contents;
+        }
+
+        /* كونسول التنقل العائم (وضع اللابتوب) */
+        .bottom-controller-pill {
+            position: fixed;
+            bottom: 20px;
+            left: 38%;
+            transform: translateX(-50%);
+            background: var(--pill-bg);
+            border: 2px solid var(--royal-orange);
+            padding: 6px 22px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 6px 22px rgba(7, 20, 38, 0.35);
+            z-index: 100;
+            transition: left 0.2s ease;
+        }
+        .ctrl-btn {
+            background: transparent;
+            border: none;
+            color: var(--pill-accent);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--trans);
+            padding: 4px 10px;
+        }
+        .ctrl-btn:hover:not(:disabled) {
+            transform: scale(1.2);
+            color: #FFFFFF;
+        }
+        .ctrl-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .counter-text {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--pill-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =====================================================================
+           وضع العرض الطولي للهاتف (Mobile Mode)
+           ===================================================================== */
+        body.mobile-mode {
+            padding: 8px 10px 10px 10px;
+        }
+        body.mobile-mode .app-shell {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* الأزرار الثلاثة في صف واحد مضغوط أعلى الهاتف */
+        body.mobile-mode .top-action-bar {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        body.mobile-mode .btn-top {
+            flex: 1;
+            padding: 5px 6px;
+            font-size: 0.74rem;
+            border-width: 1.5px;
+            border-radius: 6px;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.mobile-mode .panel-sidebar {
+            display: none !important;
+        }
+        body.mobile-mode:not(.is-cover) .mobile-coach-bar {
+            display: flex;
+        }
+
+        /* المحتوى يتوقف فوق شريط التنقل تماماً فلا يتغطى أبداً */
+        body.mobile-mode .panel-content,
+        body.mobile-mode.is-cover .panel-content {
+            padding: 16px 16px 24px 16px;
+        }
+
+        /* شريط تنقل مستقل أسفل الشريحة ومُزاح لليسار بعيداً عن علامة Netlify */
+        body.mobile-mode .bottom-nav-wrap {
+            display: flex;
+            justify-content: flex-end; /* في RTL يعني جهة اليسار */
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--bg-sidebar);
+            border-top: 2px solid var(--border-card);
+            flex-shrink: 0;
+        }
+        body.mobile-mode .bottom-controller-pill {
+            position: static;
+            transform: none;
+            left: auto;
+            bottom: auto;
+            padding: 4px 14px;
+            gap: 12px;
+            border-radius: 24px;
+            box-shadow: 0 2px 10px rgba(7, 20, 38, 0.22);
+        }
+        body.mobile-mode .ctrl-btn {
+            font-size: 1.1rem;
+            padding: 2px 6px;
+        }
+        body.mobile-mode .counter-text {
+            font-size: 0.96rem;
+        }
+
+        body.mobile-mode .slide {
+            gap: 14px;
+        }
+        body.mobile-mode .slide-center {
+            min-height: calc(100% - 10px);
+        }
+
+        /* الغلاف في وضع الهاتف */
+        body.mobile-mode .cover-slide {
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 16px;
+            min-height: auto;
+        }
+        body.mobile-mode .cover-image {
+            order: -1;
+            width: 100%;
+        }
+        body.mobile-mode .cover-image img {
+            width: 145px;
+            height: 165px;
+            max-width: 145px;
+            border-radius: 16px;
+            border-width: 3.5px;
+        }
+        body.mobile-mode .cover-content {
+            width: 100%;
+            gap: 12px;
+        }
+        body.mobile-mode .cover-content .main-title,
+        body.mobile-mode .cover-content .sub-title {
+            text-align: center;
+        }
+        body.mobile-mode .axes-box {
+            padding: 14px 16px;
+        }
+
+        /* الخطوط والمسافات في وضع الهاتف */
+        body.mobile-mode .main-title {
+            font-size: 1.85rem !important;
+            line-height: 1.38;
+        }
+        body.mobile-mode .sub-title {
+            font-size: 1.2rem !important;
+        }
+        body.mobile-mode .section-header {
+            font-size: 1.4rem !important;
+            padding-bottom: 8px;
+        }
+        body.mobile-mode .content-heading,
+        body.mobile-mode .question-heading {
+            font-size: 1.1rem !important;
+        }
+        body.mobile-mode p,
+        body.mobile-mode ul.styled-list li {
+            font-size: 1.04rem !important;
+            line-height: 1.72;
+        }
+        body.mobile-mode ul.styled-list li {
+            padding-right: 22px;
+        }
+        body.mobile-mode ul.styled-list li::before {
+            font-size: 0.72rem;
+            top: 7px;
+        }
+        body.mobile-mode .choice-list li {
+            font-size: 1.35rem;
+        }
+        body.mobile-mode .grid-4,
+        body.mobile-mode .split-grid-task {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        body.mobile-mode .grid-box h3,
+        body.mobile-mode .panel-task h3 {
+            font-size: 1.14rem;
+        }
+        body.mobile-mode .grid-box p,
+        body.mobile-mode .model-item {
+            font-size: 1.02rem;
+        }
+        body.mobile-mode .hadith-box,
+        body.mobile-mode .hadith-danger-box,
+        body.mobile-mode .thanks-banner {
+            font-size: 1.02rem;
+            padding: 10px 14px;
+        }
+        body.mobile-mode .red-line-header {
+            font-size: 1.32rem;
+        }
+        body.mobile-mode .warning-panel {
+            padding: 15px 16px;
+        }
+        body.mobile-mode .qa-badge {
+            font-size: 1.06rem;
+            padding: 12px 16px;
+        }
+
+        @media (max-width: 520px) {
+            body.mobile-mode { padding: 6px 8px 8px 8px; }
+            body.mobile-mode .app-shell { max-width: 100%; }
+        }
+    </style>
+</head>
+<body class="is-cover">
+
+<div class="app-shell">
+    <!-- أزرار التحكم العلوية (صف واحد) -->
+    <div class="top-action-bar">
+        <button class="btn-top" id="fsBtn" onclick="toggleFullScreen()">[ ] توسيع الشاشة</button>
+        <button class="btn-top" id="themeBtn" onclick="toggleTheme()">الوضع الداكن</button>
+        <button class="btn-top" id="viewModeBtn" onclick="toggleViewMode()">عرض الهاتف</button>
+    </div>
+
+    <div class="layout-grid">
+
+        <!-- الربع الجانبي لجهة اليمين (عرض اللابتوب من السلايد 2 إلى 32) -->
+        <aside class="panel-sidebar">
+            <div class="sidebar-title">ورشة مجالات العمل الحر</div>
+            <div class="sidebar-avatar">
+                <img src="mta.png.jpeg" alt="محمد طيفور" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='mta.png';}else{this.style.display='none';}">
+            </div>
+            <div class="sidebar-name">مع الكوتش: محمد طيفور</div>
+            <div class="sidebar-slogan">« رحلة متكاملة من الفلس إلى أول 1000 دولار »</div>
+        </aside>
+
+        <!-- مساحة العرض الرئيسية -->
+        <div class="main-stage">
+
+            <!-- شريط التعريف المصغّر في وضع الهاتف (من السلايد 2 إلى 32 فقط) -->
+            <div class="mobile-coach-bar">
+                <img src="mta.png.jpeg" alt="محمد طيفور" class="mobile-coach-avatar" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='mta.png';}else{this.style.display='none';}">
+                <div class="mobile-coach-meta">
+                    <div class="mobile-coach-name">إعداد: الكوتش محمد طيفور</div>
+                    <div class="mobile-coach-sub">ورشة مجالات العمل الحر — من الفلس إلى أول 1000 دولار</div>
+                </div>
+            </div>
+
+            <main class="panel-content" id="panelContent">
+
+                <!-- 1: الغلاف الرئيسي -->
+                <div class="slide cover-slide active">
+                    <div class="cover-content">
+                        <h1 class="main-title">ورشة مجالات العمل الحر</h1>
+                        <h2 class="sub-title">مع الكوتش: محمد طيفور</h2>
+
+                        <div class="axes-box">
+                            <div class="content-heading" style="margin-bottom: 10px;"><i class="fas fa-list-ul"></i> محاور الورشة:</div>
+                            <ul class="styled-list">
+                                <li>1. مدخل لعالم الفريلانسر.</li>
+                                <li>2. خريطة أهم المجالات.</li>
+                                <li>3. أسرار السوق والعوائد المالية.</li>
+                                <li>4. كيفية اختيار المجال المناسب لك.</li>
+                                <li>5. نصائح لكيفية الدخول في مجال وكسب أول دولار.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="cover-image">
+                        <img src="mta.png.jpeg" alt="الكوتش محمد طيفور" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='mta.png';}else{this.style.display='none';}">
+                    </div>
+                </div>
+
+                <!-- 2: الفلترة (تم حذف التعليق والإبقاء على المحفظة فقط) -->
+                <div class="slide slide-center">
+                    <h1 class="main-title">لو مفلس خليك معانا .. أما لو جلابي اتخارج</h1>
+                    <div class="muted-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+
+                <!-- 3: مفترق الطرق -->
+                <div class="slide slide-center">
+                    <h1 class="main-title">طيب الحل شنو؟</h1>
+                    <ul class="choice-list">
+                        <li>أخلي الجامعة وأنزل السوق؟</li>
+                        <li class="highlight-choice">ولا عندك حل تاني يجيب الكاش؟</li>
+                    </ul>
+                </div>
+
+                <!-- 4: يعني شنو فريلانسر -->
+                <div class="slide">
+                    <h2 class="section-header">الفريلانس بالبلدي كده: مهارة في يدك = كاش في جيبك!</h2>
+                    <div class="content-group" style="margin-top: 12px;">
+                        <ul class="styled-list">
+                            <li>هو شخص بيمتلك مهارة (برمجة، تصميم، صيانة، تصوير)، وبيبيعها كخدمة لعميل محدد من غير ما يرتبط معاه بعقد عمل دائم.</li>
+                            <li>إنت الشركة، إنت المدير، وإنت المحاسب.</li>
+                            <li>من القاعة للسوق.. نماذج الشباب كسروا القاعدة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5: البداية الصح -->
+                <div class="slide">
+                    <h2 class="section-header">من أين تبدأ؟</h2>
+                    <div class="content-group" style="margin-top: 12px;">
+                        <ul class="styled-list">
+                            <li>التعلم الذاتي والممارسة.</li>
+                            <li>التركيز على مهارة واحدة.</li>
+                            <li>بناء معرض أعمال (Portfolio).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6: المكنة والزيت -->
+                <div class="slide">
+                    <h2 class="section-header">المكنة والزيت (كيف الشغل بيمشي)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-cogs"></i> آليات العمل:</div>
+                        <ul class="styled-list">
+                            <li>التسويق: (علاقات - صناعة محتوى).</li>
+                            <li>دورة الشغل المظبوطة: فهم الزبون - الاتفاق - التنفيذ - التسليم.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group" style="margin-top: 10px;">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-key"></i> نصائح ذهبية:</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>مهارات التواصل (Soft Skills).</li>
+                            <li>الالتزام بالمواعيد (السمعة).</li>
+                            <li>التسعير الذكي (ما تظلم نفسك ولا تكسر السوق).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 7: الفاصل الأول -->
+                <div class="slide slide-center">
+                    <h1 class="main-title">مجالات العمل الحر</h1>
+                    <h2 class="sub-title" style="color: var(--accent-highlight);">(عالم الفريلانس)</h2>
+                </div>
+
+                <!-- 8: التصميم الجرافيكي -->
+                <div class="slide">
+                    <h2 class="section-header">مجال التصميم الجرافيكي (Graphic Design)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام التصميم:</div>
+                        <ul class="styled-list">
+                            <li>تصميم السوشيال ميديا.</li>
+                            <li>تصميم الهويات البصرية والشعارات.</li>
+                            <li>تصميم المطبوعات.</li>
+                            <li>تصميم واجهات المستخدم (UI/UX).</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلمها؟</div>
+                        <ul class="styled-list">
+                            <li>فهم الأساسيات قبل البرامج.</li>
+                            <li>التغذية البصرية المستمرة.</li>
+                            <li>إتقان الأدوات.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الحالي كيف؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> كيف تتفوق في المجال دا؟ (الزيتونة):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>ربط التصميم بالسوق.</li>
+                            <li>بورتفوليو قوي.</li>
+                            <li>لمسة خاصة (بصمتك).</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 9: المونتاج -->
+                <div class="slide">
+                    <h2 class="section-header">مجال المونتاج وتحرير الفيديو (Video Editor)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المجال:</div>
+                        <ul class="styled-list">
+                            <li>المحتوى القصير.</li>
+                            <li>المحتوى الذي ينشئه المستخدمون (UGC).</li>
+                            <li>مونتاج البودكاست واليوتيوب.</li>
+                            <li>الإعلانات التجارية.</li>
+                            <li>تغطية الفعاليات والإيفنتات.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلمه؟</div>
+                        <ul class="styled-list">
+                            <li>فهم السرد القصصي.</li>
+                            <li>التدريب على برامج المونتاج.</li>
+                            <li>الهندسة الصوتية البسيطة.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> كيف تتفوق في المجال دا؟ (الزيتونة):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>التركيز على الهوك (Hook).</li>
+                            <li>الاحتفاظ بالمشاهد.</li>
+                            <li>مواكبة الترندات.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 10: كتابة المحتوى -->
+                <div class="slide">
+                    <h2 class="section-header">مجال كتابة المحتوى (Content Writing)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المهارة:</div>
+                        <ul class="styled-list">
+                            <li>الكتابة الإعلانية (Copywriting).</li>
+                            <li>كتابة السكريبتات.</li>
+                            <li>المحتوى التثقيفي والتفاعلي.</li>
+                            <li>المقالات والمدونات.</li>
+                            <li>كتابة الكتب.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلمها؟</div>
+                        <ul class="styled-list">
+                            <li>القراءة والتحليل (التفكيك).</li>
+                            <li>فهم سيكولوجية العميل.</li>
+                            <li>التوظيف الذكي لأدوات الذكاء الاصطناعي.</li>
+                            <li>الممارسة اليومية.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>السطر الأول (The Hook).</li>
+                            <li>الخاتمة الواضحة (CTA).</li>
+                            <li>لغة الجمهور المستهدف.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 11: إدارة صفحات السوشيال ميديا -->
+                <div class="slide">
+                    <h2 class="section-header">مجال إدارة صفحات السوشيال ميديا (Social Media Management)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-user-tie"></i> من هو مدير الصفحة؟</div>
+                        <ul class="styled-list">
+                            <li>هو الواجهة الرقمية للبراند، والمايسترو اللي بينسق شغل المحتوى (التصميم والمونتاج) وبيختار الوقت الصح للنشر عشان يجيب أعلى تفاعل.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> مهام مدير الصفحة (الأقسام):</div>
+                        <ul class="styled-list">
+                            <li>إدارة ونشر المحتوى.</li>
+                            <li>بناء المجتمعات والردود.</li>
+                            <li>تحليل الأداء وقراءة الأرقام.</li>
+                            <li>وضع الاستراتيجية.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم مهارة إدارة الصفحات؟</div>
+                        <ul class="styled-list">
+                            <li>فهم خوارزميات المنصات.</li>
+                            <li>إتقان أدوات الإدارة.</li>
+                            <li>مهارة خدمة العملاء.</li>
+                            <li>التجربة على صفحة حقيقية.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>سرعة الاستجابة.</li>
+                            <li>أنسنة الصفحة.</li>
+                            <li>الاعتماد على الأرقام.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 12: البرمجة وتطوير الويب -->
+                <div class="slide">
+                    <h2 class="section-header">مجال البرمجة وتطوير الويب والتطبيقات</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> المهارة وأقسامها:</div>
+                        <ul class="styled-list">
+                            <li>تطوير واجهات الويب.</li>
+                            <li>برمجة أنظمة الويب.</li>
+                            <li>تطوير تطبيقات الموبايل.</li>
+                            <li>أنظمة إدارة الأعمال.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلمها؟</div>
+                        <ul class="styled-list">
+                            <li>الأساسيات والمنطق (Problem Solving).</li>
+                            <li>اختيار المسار (Roadmap).</li>
+                            <li>بناء المشاريع.</li>
+                            <li>التواجد في المجتمعات التقنية.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>الكود النظيف.</li>
+                            <li>مهارات التواصل (Soft Skills).</li>
+                            <li>معرض الأعمال (GitHub &amp; Live Links).</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 13: التصوير الفوتوغرافي -->
+                <div class="slide">
+                    <h2 class="section-header">مجال التصوير الفوتوغرافي والفيديو</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> المهارة وأقسامها:</div>
+                        <ul class="styled-list">
+                            <li>تصوير المنتجات.</li>
+                            <li>تصوير الفعاليات والمناسبات.</li>
+                            <li>تصوير الإعلانات.</li>
+                            <li>تصوير البورتريه والصور الشخصية.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم التصوير الفوتوغرافي؟</div>
+                        <ul class="styled-list">
+                            <li>فهم أساسيات الإضاءة والتكوين.</li>
+                            <li>معرفة المعدات وتوظيفها.</li>
+                            <li>الممارسة والتصوير اليومي.</li>
+                            <li>تعلم أساسيات تعديل الصور والفيديوهات.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>عينك كمصور أهم من معداتك.</li>
+                            <li>التوجيه والتعامل مع العميل.</li>
+                            <li>الاستثمار في الإضاءة والصوت.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 14: التعليق الصوتي -->
+                <div class="slide">
+                    <h2 class="section-header">مجال التعليق الصوتي (Voiceover)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> المهارة وأقسامها:</div>
+                        <ul class="styled-list">
+                            <li>الإعلانات التجارية.</li>
+                            <li>البودكاست والمقابلات.</li>
+                            <li>محتوى اليوتيوب والوثائقيات.</li>
+                            <li>الكتب الصوتية والرد الآلي.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم مجال التعليق الصوتي؟</div>
+                        <ul class="styled-list">
+                            <li>التنفس وتلوين الصوت.</li>
+                            <li>فهم وتفكيك النص.</li>
+                            <li>التسجيل والهندسة الصوتية البسيطة.</li>
+                            <li>الممارسة والاستماع.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في مجال التعليق الصوتي؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>التمثيل قبل القراءة (فهم النص).</li>
+                            <li>العزل أهم من الميكروفون.</li>
+                            <li>الترطيب والحفاظ على الحنجرة.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 15: التسويق الرقمي -->
+                <div class="slide">
+                    <h2 class="section-header">مجال التسويق الرقمي والمبيعات (Digital Marketing &amp; Sales)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-info-circle"></i> التعريف:</div>
+                        <ul class="styled-list">
+                            <li>هو علم البيانات، هندسة سيكولوجية المشتري، وإدارة الحملات التسويقية.</li>
+                            <li>التسويق هو التخطيط اللي بيسبق أي بوست أو تصميم؛ وكيف تحرك العميل من مرحلة "أنا ما بعرفك" لمرحلة "أنا داير أشتري منك هسي".</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المجال:</div>
+                        <ul class="styled-list">
+                            <li>بناء الاستراتيجيات وأقماع المبيعات (Sales Funnels).</li>
+                            <li>إدارة الحملات الإعلانية (Media Buying).</li>
+                            <li>تحسين محركات البحث (SEO).</li>
+                            <li>هندسة المبيعات (Sales Closing).</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم مجال التسويق والمبيعات؟</div>
+                        <ul class="styled-list">
+                            <li>دراسة سيكولوجية المستهلك.</li>
+                            <li>احتراف تحليل البيانات والأرقام.</li>
+                            <li>التجربة والاختبار (A/B Testing).</li>
+                            <li>دخول كورسات متنوعة وبشهادات معتمدة.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> كيف وضع السوق السوداني الآن؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في مجال التسويق؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>الأرقام هي لغتك الوحيدة.</li>
+                            <li>التسويق ما بيفصل عن المبيعات.</li>
+                            <li>التحديث المستمر.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> شنو العوائد المتوقعة في السوق السوداني الآن؟</div>
+                </div>
+
+                <!-- 16: خدمات الذكاء الاصطناعي -->
+                <div class="slide">
+                    <h2 class="section-header">مجال خدمات الذكاء الاصطناعي وأتمتة الأعمال (AI Services)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-info-circle"></i> مقدمة المهارة:</div>
+                        <ul class="styled-list">
+                            <li>الذكاء الاصطناعي ما بقى بس مجرد "شات" تسأله يجاوبك، بقى "موظف" بتديره إنت عشان ينتج ليك شغلك كامل.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المجال:</div>
+                        <ul class="styled-list">
+                            <li>هندسة الأوامر (Prompt Engineering).</li>
+                            <li>صناعة الفيديوهات والإعلانات (End-to-End AI).</li>
+                            <li>التصميمات السريعة وتوليد المحتوى.</li>
+                            <li>بوتات الرد الآلي.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم المجال ده؟</div>
+                        <ul class="styled-list">
+                            <li>احتراف النماذج اللغوية المتعددة.</li>
+                            <li>التجربة والتعديل المستمر (Trial and Error).</li>
+                            <li>متابعة أدوات التوليد البصري والصوتي.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>بيع النتيجة وليس بيع الأداة.</li>
+                            <li>السرعة والإنتاجية.</li>
+                            <li>المواكبة اليومية للتحديثات الجديدة.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العائد المتوقع في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 17: الأصول الرقمية -->
+                <div class="slide">
+                    <h2 class="section-header">مجال الأصول الرقمية (كنز الإنترنت)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-info-circle"></i> التعريف:</div>
+                        <ul class="styled-list">
+                            <li>الأصل الرقمي هو أي منتج أو مساحة على الإنترنت أنت بتمتلكها وبتتعب في بنائها مرة واحدة، لكن بتفضل تدر عليك دخل مستمر. إما عن طريق البيع المتكرر أو تأجير المساحات الإعلانية.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام الأصول الرقمية:</div>
+                        <ul class="styled-list">
+                            <li>العقارات الرقمية (مثل المنصات والقنوات الإعلانية).</li>
+                            <li>المنتجات المعرفية (الكتب والمخططات).</li>
+                            <li>القوالب الجاهزة.</li>
+                            <li>الأصول الإبداعية والمحتوى المدفوع.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلمها أو تبنيها؟</div>
+                        <ul class="styled-list">
+                            <li>اكتشاف الفجوة وحل المشكلة.</li>
+                            <li>بناء الجمهور.</li>
+                            <li>تغليف المنتج.</li>
+                            <li>أتمتة المبيعات.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في مجال الأصول الرقمية؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>المجانية كطعم.</li>
+                            <li>الاستمرار في بناء المجتمع.</li>
+                            <li>التركيز على النيش (التخصص).</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 18: الفاصل الثاني -->
+                <div class="slide slide-center">
+                    <h1 class="main-title">المهارات العملية والأوفلاين</h1>
+                    <h2 class="sub-title" style="color: var(--accent-highlight);">(شغل الميدان)</h2>
+                </div>
+
+                <!-- 19: كاميرات المراقبة -->
+                <div class="slide">
+                    <h2 class="section-header">مجال تركيب وإدارة كاميرات المراقبة (CCTV)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المجال:</div>
+                        <ul class="styled-list">
+                            <li>كاميرات الأنالوج.</li>
+                            <li>كاميرات الـ (IP).</li>
+                            <li>البرمجة والربط الشبكي.</li>
+                            <li>الصيانة وتتبع الأعطال.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم؟</div>
+                        <ul class="styled-list">
+                            <li>فهم الأساسيات والمعدات.</li>
+                            <li>التدريب العملي الميداني.</li>
+                            <li>أساسيات الشبكات.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> الوضع في السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>مهارات تواصل جيدة.</li>
+                            <li>التقفيل النظيف.</li>
+                            <li>عقود صيانة دورية.</li>
+                            <li>بيع حل ما بيع كاميرا.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 20: أنظمة الطاقة الشمسية -->
+                <div class="slide">
+                    <h2 class="section-header">مجال تركيب أنظمة الطاقة الشمسية</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-info-circle"></i> مقدمة سريعة:</div>
+                        <ul class="styled-list">
+                            <li>المجال ده بيعتمد على الدقة الهندسية، وفهم جيد لأساسيات الكهرباء (المستمرة والمترددة).</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> المهارة وأقسامها:</div>
+                        <ul class="styled-list">
+                            <li>حساب الأحمال.</li>
+                            <li>توصيل وتركيب الألواح.</li>
+                            <li>برمجة الإنفرترات والبطاريات.</li>
+                            <li>التسليك وتصميم لوحة الحماية.</li>
+                            <li>التأمين النهائي.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم تركيب أنظمة الطاقة الشمسية؟</div>
+                        <ul class="styled-list">
+                            <li>فهم أساسيات الكهرباء (التيار المستمر والمتردد).</li>
+                            <li>التدريب العملي المهني المكثف.</li>
+                            <li>قراءة الكتالوجات (Datasheets).</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>الأمان والأمانة في حساب الأحمال.</li>
+                            <li>جودة التقفيل وعوامل الأمان.</li>
+                            <li>مواكبة التكنولوجيا.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 21: صيانة الموبايل -->
+                <div class="slide">
+                    <h2 class="section-header">مجال صيانة الموبايل</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام الصيانة:</div>
+                        <ul class="styled-list">
+                            <li>صيانة الهاردوير.</li>
+                            <li>صيانة السوفتوير.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم صيانة الموبايل؟</div>
+                        <ul class="styled-list">
+                            <li>التشريح وفهم المخططات للبوردة.</li>
+                            <li>التدريب العملي المكثف.</li>
+                            <li>متابعة تحديثات السوفتوير.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في مجال صيانة الموبايل؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>الأمانة والسرية.</li>
+                            <li>التشخيص الصحيح والفحص قبل الفك.</li>
+                            <li>التقفيل الوكالة (الوقائي).</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 22: صيانة الكمبيوتر واللابتوب -->
+                <div class="slide">
+                    <h2 class="section-header">مجال صيانة الكمبيوتر واللابتوب</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> أقسام المجال:</div>
+                        <ul class="styled-list">
+                            <li>صيانة السوفت وير.</li>
+                            <li>صيانة الهاردوير الخفيف والترقية.</li>
+                            <li>صيانة الهاردوير العميق.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم مجال صيانة الكمبيوتر واللابتوب؟</div>
+                        <ul class="styled-list">
+                            <li>فهم معمارية الأجهزة والمواصفات.</li>
+                            <li>القراءة الجيدة للمخططات الكهربائية.</li>
+                            <li>احتراف أنظمة الإقلاع.</li>
+                            <li>التطبيق العملي للفك والتركيب.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>بيع حل بدلاً من بيع خدمة.</li>
+                            <li>النظافة والمعجون الحراري.</li>
+                            <li>حفظ الداتا.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 23: صيانة الطابعات -->
+                <div class="slide">
+                    <h2 class="section-header">مجال صيانة الطابعات وماكينات التصوير</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-layer-group"></i> المهارة وأقسامها:</div>
+                        <ul class="styled-list">
+                            <li>طابعات الحبر السائل.</li>
+                            <li>طابعات الليزر.</li>
+                            <li>ماكينات التصوير الضخمة.</li>
+                            <li>السوفتوير والربط الشبكي.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-graduation-cap"></i> كيف تتعلم مجال صيانة الطابعات؟</div>
+                        <ul class="styled-list">
+                            <li>الفهم الميكانيكي لدورة الطباعة.</li>
+                            <li>قراءة أدلة الصيانة (Service Manuals).</li>
+                            <li>التدريب العملي وكسر الرهبة.</li>
+                            <li>فهم دوائر الباور والكنترول.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading"><i class="fas fa-question-circle" style="color: var(--royal-orange);"></i> وضع السوق السوداني اليوم؟</div>
+                    <div class="content-group">
+                        <div class="content-heading zaytouna-head"><i class="fas fa-lightbulb"></i> الزيتونة (كيف تتفوق في المجال ده؟):</div>
+                        <ul class="styled-list zaytouna-list">
+                            <li>إعادة تعبئة الأحبار.</li>
+                            <li>النظافة أثناء العمل.</li>
+                            <li>عقود الصيانة الدورية.</li>
+                        </ul>
+                    </div>
+                    <div class="question-heading income-q"><i class="fas fa-money-bill-wave"></i> العوائد المتوقعة في السوق السوداني اليوم؟</div>
+                </div>
+
+                <!-- 24: كيف تختار المجال المناسب لك؟ -->
+                <div class="slide">
+                    <h2 class="section-header">كيف تختار المجال المناسب لك؟</h2>
+                    <p>الاختيار ما بيجي بالحظ، ولا بيجي بإنك تشوف صاحبك عمل قروش في البرمجة فتقوم تمشي تبرمج زيه وتفشل. الاختيار في العمل الحر بيعتمد على تقاطع أربعة أعمدة رئيسية، لو وازنت بينهم حتلقى مجال تبدع فيه.</p>
+
+                    <div class="grid-4">
+                        <div class="grid-box">
+                            <h3><i class="fas fa-heart"></i> الشغف</h3>
+                            <p><strong>المفهوم:</strong> الشغف ما معناه الحاجة اللي بتجيب قروش سريعة، هو اللي بتقدر تشتغله وإنت مستمتع حتى لو واجهتك مشاكل.</p>
+                            <p class="z-note"><strong>الزيتونة:</strong> لو اخترت مجال بلا شغف حترمي اللابتوب من أول مطب. اسأل نفسك: شنو الممكن أعمله لساعات بدون ما أحس بالزمن؟</p>
+                        </div>
+                        <div class="grid-box">
+                            <h3><i class="fas fa-brain"></i> المعرفة</h3>
+                            <p><strong>المفهوم:</strong> كيف تستفيد من معرفتك ودراستك السابقة في سوق العمل الحر بدل تبدأ من الصفر.</p>
+                            <p class="z-note"><strong>الزيتونة:</strong> ابحث عن خبراتك السابقة ومعارفك، البناء على أساس متين بيخليك تستمر وتتطور أسرع.</p>
+                        </div>
+                        <div class="grid-box">
+                            <h3><i class="fas fa-tools"></i> المهارات</h3>
+                            <p><strong>المفهوم:</strong> بتنقسم لمهارات تقنية وشخصية، والشخصية هي الأهم في اختيار المجال.</p>
+                            <p class="z-note"><strong>الزيتونة:</strong> لو "حنكك سنين" اتجه للمبيعات والتسويق. لو انطوائي اتجه للبرمجة والمحتوى. لو حركي اتجه للكاميرات والصيانة.</p>
+                        </div>
+                        <div class="grid-box">
+                            <h3><i class="fas fa-clock"></i> التفرغ</h3>
+                            <p><strong>المفهوم:</strong> العمل الحر بيحترم زمنك، لكن كل مجال عنده ضريبة زمنية مختلفة.</p>
+                            <p class="z-note"><strong>الزيتونة:</strong> اختار مجال بيتناسب مع جدول محاضراتك وساعات تفرغك اليومية عشان تقدر تنافس وتطلع كاش.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 25: فخ التشتت -->
+                <div class="slide">
+                    <h2 class="section-header danger-header">فخ التشتت ومتلازمة الحاجات اللامعة</h2>
+                    <div class="warning-panel">
+                        <div class="content-heading" style="color: var(--danger-color); font-size: 1.5rem;"><i class="fas fa-bell"></i> جرس إنذار:</div>
+                        <p>هنا لازم تدق لنفسك جرس إنذار.. المرض الأكبر في بداية العمل الحر هو إنك الليلة تتحمس للبرمجة، وبكرة تشوف فيديو عن التسويق تمشي ليهو، وبعده تسمع بقرشين في الصيانة تقوم تشتري مفكات!</p>
+
+                        <div class="content-heading zaytouna-head" style="font-size: 1.5rem; margin-top: 6px;"><i class="fas fa-trophy"></i> النصيحة الذهبية يا صديقي:</div>
+                        <p>اللي بيحاول يمسك أرنبين في نفس الوقت ما حيمسك ولا واحد. اختار مجال واحد فقط بناءً على المربعات الفوق دي، واديهو من زمنك (20 إلى 30 ساعة) تعلم وتطبيق مركز. لو حسيت نفسك ما ماشي معاه خليه تماماً وشوف غيره، لكن ما تقعد تنطط من مجال لمجال لحد ما في النهاية تلقى روحك ضايع في النص ما عارف تدخل ولا دولار واحد!</p>
+                    </div>
+                </div>
+
+                <!-- 26: مرحلة البدايات -->
+                <div class="slide">
+                    <h2 class="section-header">مرحلة البدايات (كسر حاجز الخوف)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-rocket"></i> ابدأ قبل أن تكون مستعداً (وهم الكمال):</div>
+                        <ul class="styled-list">
+                            <li>أكبر فخ بيقع فيه المبتدئ هو انتظار "اللحظة المناسبة" أو إنهاء 10 كورسات قبل أول مشروع. السوق ما بيطلب شهادات إتمام كورسات، بيطلب شغل حقيقي. اتعلم الأساسيات وابدأ طبق فوراً.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-laptop-code"></i> ركز على "التعلم بالتطبيق" (Project-Based Learning):</div>
+                        <ul class="styled-list">
+                            <li>ما تحضر فيديوهات زي المسلسلات. لو بتتعلم برمجة، ابني موقع بسيط. لو بتتعلم مونتاج، منتج فيديو من تلفونك. المعرفة اللي ما بتتحول لمشروع بتتبخر في أسبوع.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-users"></i> اصنع بيئة داعمة (Community):</div>
+                        <ul class="styled-list">
+                            <li>العمل الحر رحلة موحشة لو مشيتها براك. أحط نفسك بناس عندهم نفس الشغف، ادخل جروبات تقنية، وشارك في نقاشات؛ لأن الشغل بيجي من "المعارف" قبل المنصات.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 27: مرحلة الوسط -->
+                <div class="slide">
+                    <h2 class="section-header">مرحلة الوسط (بناء العضلات ومعرض الأعمال)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-briefcase"></i> معرض أعمالك هو "الواسطة" حقتك (Portfolio):</div>
+                        <ul class="styled-list">
+                            <li>العميل ما بيهمو إنت قريت وين، بيهمو "هل بتقدر تحل مشكلتي؟". اجمع أحسن مشاريعك الوهمية أو الحقيقية ورتبها في منصة زي (Behance أو GitHub). معرض الأعمال القوي بيقفل البيعة نيابة عنك.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-star"></i> اشتغل عشان "التقييم" قبل القروش:</div>
+                        <ul class="styled-list">
+                            <li>في البداية، لو لقيت عميل محتمل، اعرض عليه شغل مجاني أو بسعر رمزي مقابل إنه يكتب ليك (Testimonial) أو تقييم ممتاز. التقييمات دي هي رأس مالك.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-share-nodes"></i> شارك رحلة تعلمك علناً (Build in Public):</div>
+                        <ul class="styled-list">
+                            <li>نزل تجاربك، أخطاءك، ونجاحاتك في السوشيال ميديا. لما تشارك الناس كيف حليت مشكلة، إنت بتبني "علامة تجارية شخصية" بتخلي العملاء هم اللي يفتشوا عليك.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 28: أسرار السوق -->
+                <div class="slide">
+                    <h2 class="section-header">أسرار السوق (كيف تبيع مهارتك؟)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-hand-holding-usd"></i> بيع "الحل" وليس "الخدمة":</div>
+                        <ul class="styled-list">
+                            <li>صاحب المطعم ما داير "تصميم سوشيال ميديا"، هو داير "زباين أكثر". لما تتكلم بلغة النتائج والمبيعات، الزبون حيدفع ليك أي رقم تطلبه.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-comments"></i> الاحترافية في التواصل (Soft Skills):</div>
+                        <ul class="styled-list">
+                            <li>الرد السريع، الالتزام بالمواعيد، وتسليم الشغل مرتب، بتشكل 70% من نجاحك. الاحترافية بتخلي العميل يرجع ليك دايماً.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-bullseye"></i> اصطياد العملاء (Outbound vs Inbound):</div>
+                        <ul class="styled-list">
+                            <li>ما تقعد تنتظر الشغل يجيك. حدد الشركات اللي مخرجاتها ضعيفة، وتواصل معاهم وقدم ليهم عينة مجانية من حلك المبتكر.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 29: معادلة أول 1000 دولار -->
+                <div class="slide">
+                    <h2 class="section-header">معادلة أول 1000 دولار (الوصول للاحتراف)</h2>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-calculator"></i> تفكيك الهدف الرقمي (Deconstruct the Goal):</div>
+                        <ul class="styled-list">
+                            <li>الـ 1000 دولار ما بتجي من عميل واحد بالصدفة. هي هندسة أرقام (10 عملاء × 100$) أو (4 عملاء × 250$). لما تقسم الهدف، بيتحول لخطة عمل.</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-sync"></i> التحول من "القطاعي" إلى "العقود المستمرة" (Retainers):</div>
+                        <ul class="styled-list">
+                            <li>عشان تضمن استقرارك المالي، ركز على الخدمات اللي بتخلي العميل يحتاجك كل شهر (زي عقود الصيانة، أو إدارة السوشيال ميديا).</li>
+                        </ul>
+                    </div>
+                    <div class="content-group">
+                        <div class="content-heading"><i class="fas fa-chart-line"></i> رفع الأسعار بناءً على "القيمة" (Value-Based Pricing):</div>
+                        <ul class="styled-list">
+                            <li>لما خبرتك تزيد، وقف حساب مجهودك بـ "الساعة". إنت بتبيع سنين خبرتك اللي خلتك تنجز الشغل باحترافية في ساعة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 30: إتقان العمل وخط أحمر -->
+                <div class="slide">
+                    <h2 class="section-header">إتقان العمل</h2>
+
+                    <div class="hadith-box">
+                        قال رسول الله ﷺ: <strong>«إِنَّ اللَّهَ تَعَالَى يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ»</strong>
+                        <span class="hadith-salat">(صلى الله عليه وسلم)</span>
+                    </div>
+
+                    <p>إتقانك للخدمة وأمانتك مع العميل هي عبادتك في سوق العمل، ورأس مالك اللي بترتكز عليه وبتصنع به اسمك في وسط منافسة عالية.</p>
+
+                    <div class="red-line-header">خط أحمر</div>
+
+                    <div class="hadith-danger-box">
+                        قال رسول الله ﷺ: <strong style="color: inherit;">«كُلُّ لَحْمٍ نَبَتَ مِنْ سُحْتٍ فَالنَّارُ أَوْلَى بِهِ»</strong>
+                        <span class="hadith-salat">(صلى الله عليه وسلم)</span>
+                    </div>
+
+                    <p><strong>الابتعاد التام عن أي عمل محرم أو به شبهة:</strong> في المجال ده هيلاقيك كثير من الفرص اللي قد تكون محرمة أو مشبوهة برواتب أو بعوائد عالية جداً، فإياك ثم إياك ثم إياك ثم إياك توافق إنك تشتغل في عرض أو تدخل نفسك في مجال زي ده:</p>
+
+                    <ul class="styled-list">
+                        <li><strong>في التصميم والمونتاج:</strong> الابتعاد التام عن ترويج المنتجات المحرمة، استعمال الأغاني أو الموسيقى تحديداً، تعديل أو إنتاج المواد المبتذلة، أو تصوير الموديلز بما يخالف الشرع.</li>
+                        <li><strong>في البرمجة والويب:</strong> تجنب برمجة واستضافة مواقع القمار، المراهنات، البنوك الربوية، أو أدوات الاختراق والتجسس وسرقة البيانات.</li>
+                        <li><strong>في التسويق وكتابة المحتوى:</strong> الحذر التام من الغش والتدليس ببيع الوهم، شراء المتابعين، أو التقييمات الوهمية.</li>
+                        <li><strong>في الصيانة والشبكات:</strong> الحفاظ الصارم على خصوصية الزبائن وصورهم، وتجنب فك الحماية للأجهزة المسروقة.</li>
+                    </ul>
+
+                    <div class="zaytouna-summary-box">
+                        <div class="content-heading" style="margin-bottom: 4px;">✦ الزيتونة:</div>
+                        <p>بتقدر تصبر على الفلس لكن ما بتقدر تصبر على نار جهنم، فدايماً خليك بعيد من الأعمال المشبوهة والمحرمة. الكاش الحرام بيجي سريع وبيروح أسرع وبيمحي صحتك وراحة بالك تماماً، أما القروش الحلال لو قليلة ربنا بيبارك لك فيها وبتفتح لك أبواب شركات ومشاريع ما كنت بتحلم بها أبداً.</p>
+                    </div>
+                </div>
+
+                <!-- 31: قبل الختام: منو أنت بعد الورشة؟ والتاسك -->
+                <div class="slide">
+                    <h2 class="section-header">قبل الختام: منو أنت بعد الورشة؟</h2>
+                    <div class="thanks-banner">
+                        <i class="fas fa-heart" style="color: var(--royal-orange); margin-left: 6px;"></i>
+                        شكر وتقدير لكل الحضور الأنيق، حسن استماعكم، واستثماركم لزمنكم الغالي معانا اليوم.
+                    </div>
+
+                    <div class="split-grid-task">
+                        <div class="panel-task">
+                            <h3><i class="fas fa-users-viewfinder"></i> منو أنت بعد الورشة؟</h3>
+                            <div class="model-item">■ <strong>1. المنطلق (عنده مهارة مسبقة):</strong> الورشة كانت له وقود ودافع عشان يواصل ويطور شغله ويقفل أول صفقة.</div>
+                            <div class="model-item">■ <strong>2. الحاسم (اختار مجاله الليلة):</strong> وضحت له الرؤية أثناء الورشة، ومن الليلة حيبدأ يبحث ويطبق فوري.</div>
+                            <div class="model-item">■ <strong>3. الباحث (في مرحلة الاستكشاف):</strong> محتاج مهلة من يوم لأسبوع يقعد مع نفسه ويفلتر المجالات ويثبت على مجاله ويبدأ.</div>
+                            <div class="model-item danger-item">🔻 <strong>4. المشتت (فخ التنطيط):</strong> حيجرّب مهارة الليلة وبكرة ينقز للثانية والثالثة وحيضيع زمنه وطاقته بدون أي عائد.</div>
+                            <div class="model-item danger-item">🔻 <strong>5. المستسلم (مصاحب الفلس):</strong> حيقفل التلفون أو اللابتوب بعد الورشة، حيبدأ يفكر شوية يوم يومين وما حيبادر بأي خطوة وحيستسلم ويظل مكانه كما كان!</div>
+                        </div>
+
+                        <div class="panel-task">
+                            <h3><i class="fas fa-tasks"></i> أخيراً عندنا تاسك صغير:</h3>
+                            <p style="color: var(--accent-highlight); font-weight: 800;">دايرين نعرف رأيك في الورشة في رسالة في جروب الواتساب:</p>
+                            <ul class="styled-list">
+                                <li>شنو الأفكار اللي لمستك وأعجبتك في الورشة؟</li>
+                                <li>شنو النقاط اللي حسيت إنها محتاجة تعديل أو ما أعجبتك؟</li>
+                                <li>هل المحتوى كان كافي ولا محتاج زيادة شرح أو اختصار؟</li>
+                                <li>مقترحاتك لتطوير الورشة للدفعة القادمة.</li>
+                                <li style="color: var(--royal-orange); font-weight: 800;">اقتراحاتك للورشة الجاية حتكون شنو؟</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 32: الختام -->
+                <div class="slide slide-center">
+                    <h1 class="main-title">الـخـتـام</h1>
+                    <h2 class="sub-title" style="color: var(--accent-highlight);">"العالم بكافئ اللي بيبدأ، وما بكافئ المستعد."</h2>
+                    <div class="qa-badge">
+                        <i class="fas fa-microphone" style="color: var(--royal-orange); margin-left: 10px;"></i>
+                        وصلنا لفقرة الأسئلة والاستفسارات.. الساحة مفتوحة للنقاشات.
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- شريط التنقل (في وضع الهاتف يكون مستقلاً أسفل اليسار ولا يغطي النص أبداً) -->
+            <div class="bottom-nav-wrap">
+                <div class="bottom-controller-pill">
+                    <button class="ctrl-btn" id="prevBtn" onclick="prevSlide()" title="السابق">▶</button>
+                    <div class="counter-text"><span id="currentSlide">1</span> / <span id="totalSlides">32</span></div>
+                    <button class="ctrl-btn" id="nextBtn" onclick="nextSlide()" title="التالي">◀</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    const currentSlideEl = document.getElementById('currentSlide');
+    const totalSlidesEl = document.getElementById('totalSlides');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fsBtn = document.getElementById('fsBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const viewModeBtn = document.getElementById('viewModeBtn');
+    const panelContent = document.getElementById('panelContent');
+
+    totalSlidesEl.textContent = totalSlides;
+
+    function setMobileMode(enable) {
+        document.body.classList.toggle('mobile-mode', enable);
+        viewModeBtn.textContent = enable ? 'عرض اللابتوب' : 'عرض الهاتف';
+        viewModeBtn.classList.toggle('active-view', enable);
+        panelContent.scrollTop = 0;
+    }
+
+    function toggleViewMode() {
+        const isCurrentlyMobile = document.body.classList.contains('mobile-mode');
+        setMobileMode(!isCurrentlyMobile);
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        themeBtn.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    }
+
+    function showSlide(index) {
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        document.body.classList.toggle('is-cover', index === 0);
+
+        currentSlideEl.textContent = index + 1;
+        prevBtn.disabled = (index === 0);
+        nextBtn.disabled = (index === totalSlides - 1);
+        panelContent.scrollTop = 0;
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            currentSlideIndex--;
+            showSlide(currentSlideIndex);
+        }
+    }
+
+    /* السحب باليد (Swipe) في وضع الهاتف فقط وبمسافة لا تقل عن ~45% من عرض الشاشة */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isTrackingSwipe = false;
+
+    panelContent.addEventListener('touchstart', (e) => {
+        if (!document.body.classList.contains('mobile-mode')) return;
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isTrackingSwipe = true;
+    }, { passive: true });
+
+    panelContent.addEventListener('touchend', (e) => {
+        if (!isTrackingSwipe || !document.body.classList.contains('mobile-mode')) return;
+        isTrackingSwipe = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const minSwipeDistance = Math.max(130, window.innerWidth * 0.45);
+
+        if (Math.abs(dx) >= minSwipeDistance && Math.abs(dx) > Math.abs(dy) * 2.2) {
+            if (dx < 0) {
+                nextSlide(); /* سحب لليسار -> التالي */
+            } else {
+                prevSlide(); /* سحب لليمين -> السابق */
+            }
+        }
+    }, { passive: true });
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().then(() => {
+                    fsBtn.textContent = '[X] إنهاء التوسيع';
+                }).catch(() => {});
+            }
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen().then(() => {
+                fsBtn.textContent = '[ ] توسيع الشاشة';
+            }).catch(() => {});
+        }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+        fsBtn.textContent = document.fullscreenElement ? '[X] إنهاء التوسيع' : '[ ] توسيع الشاشة';
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') {
+            e.preventDefault();
+            nextSlide();
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+            e.preventDefault();
+            prevSlide();
+        }
+        if (e.key === 'f' || e.key === 'F') toggleFullScreen();
+        if (e.key === 't' || e.key === 'T') toggleTheme();
+        if (e.key === 'm' || e.key === 'M') toggleViewMode();
+    });
+
+    /* اكتشاف تلقائي لوضع الهاتف عند الفتح من شاشة صغيرة */
+    setMobileMode(window.innerWidth <= 820);
+    showSlide(0);
+</script>
+
+</body>
+</html>
